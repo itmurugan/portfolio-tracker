@@ -34,7 +34,6 @@ export class SchedulerService {
         console.error('Error in daily price update:', error);
       }
     }, {
-      scheduled: true,
       timezone: "America/New_York"
     });
     
@@ -59,7 +58,6 @@ export class SchedulerService {
         console.error('Error updating portfolio performance:', error);
       }
     }, {
-      scheduled: true,
       timezone: "America/New_York"
     });
     
@@ -96,7 +94,6 @@ export class SchedulerService {
         console.error('Error in monthly cleanup:', error);
       }
     }, {
-      scheduled: true,
       timezone: "America/New_York"
     });
     

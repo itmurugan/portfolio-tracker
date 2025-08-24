@@ -64,14 +64,15 @@ export const AnalyticsPage: React.FC = () => {
   const fetchPortfolios = async () => {
     try {
       const response = await api.get('/portfolios');
-      setPortfolios(response.data);
+      const portfoliosData = response.data as Portfolio[];
+      setPortfolios(portfoliosData);
       
       // Select default portfolio or first one
-      const defaultPortfolio = response.data.find((p: Portfolio) => p.is_default);
+      const defaultPortfolio = portfoliosData.find((p: Portfolio) => p.is_default);
       if (defaultPortfolio) {
         setSelectedPortfolio(defaultPortfolio.id);
-      } else if (response.data.length > 0) {
-        setSelectedPortfolio(response.data[0].id);
+      } else if (portfoliosData.length > 0) {
+        setSelectedPortfolio(portfoliosData[0].id);
       }
     } catch (error) {
       console.error('Error fetching portfolios:', error);

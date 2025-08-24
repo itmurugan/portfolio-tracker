@@ -9,6 +9,7 @@ import transactionRoutes from './routes/transaction.routes';
 import marketDataRoutes from './routes/marketData.routes';
 import dashboardRoutes from './routes/dashboard.routes';
 import analyticsRoutes from './routes/analytics.routes';
+import profileRoutes from './routes/profile.routes';
 import schedulerService from './services/scheduler.service';
 
 dotenv.config();
@@ -27,6 +28,7 @@ app.use(express.urlencoded({ extended: true }));
 
 // Routes
 app.use('/api/auth', authRoutes);
+app.use('/api/auth', profileRoutes);
 app.use('/api/portfolios', portfolioRoutes);
 app.use('/api/transactions', transactionRoutes);
 app.use('/api/market', marketDataRoutes);

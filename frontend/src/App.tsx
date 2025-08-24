@@ -4,8 +4,11 @@ import { AuthProvider, useAuth } from './contexts/AuthContext';
 import Layout from './components/Layout/Layout';
 import LoginForm from './components/Auth/LoginForm';
 import RegisterForm from './components/Auth/RegisterForm';
-import Dashboard from './components/Dashboard/Dashboard';
+import { EnhancedDashboard } from './components/Dashboard/EnhancedDashboard';
 import { AnalyticsPage } from './components/Analytics/AnalyticsPage';
+import { PortfolioManagement } from './components/Portfolio/PortfolioManagement';
+import { TransactionManagement } from './components/Transaction/TransactionManagement';
+import { SettingsPage } from './components/Settings/SettingsPage';
 
 const ProtectedRoute: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const { isAuthenticated, isLoading } = useAuth();
@@ -61,7 +64,7 @@ function App() {
               path="/" 
               element={
                 <ProtectedRoute>
-                  <Dashboard />
+                  <EnhancedDashboard />
                 </ProtectedRoute>
               } 
             />
@@ -69,9 +72,7 @@ function App() {
               path="/portfolios" 
               element={
                 <ProtectedRoute>
-                  <div className="p-6">
-                    <h1 className="text-2xl font-bold">Portfolios - Coming Soon</h1>
-                  </div>
+                  <PortfolioManagement />
                 </ProtectedRoute>
               } 
             />
@@ -79,9 +80,7 @@ function App() {
               path="/transactions" 
               element={
                 <ProtectedRoute>
-                  <div className="p-6">
-                    <h1 className="text-2xl font-bold">Transactions - Coming Soon</h1>
-                  </div>
+                  <TransactionManagement />
                 </ProtectedRoute>
               } 
             />
@@ -97,9 +96,7 @@ function App() {
               path="/settings" 
               element={
                 <ProtectedRoute>
-                  <div className="p-6">
-                    <h1 className="text-2xl font-bold">Settings - Coming Soon</h1>
-                  </div>
+                  <SettingsPage />
                 </ProtectedRoute>
               } 
             />

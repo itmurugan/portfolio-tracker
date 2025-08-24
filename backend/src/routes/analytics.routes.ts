@@ -111,10 +111,7 @@ router.post('/prices/latest', authenticate, async (req: Request, res: Response) 
     }
     
     const prices = await priceUpdateService.fetchMultiplePrices(symbols);
-    const priceData = Array.from(prices.entries()).map(([symbol, data]) => ({
-      symbol,
-      ...data
-    }));
+    const priceData = Array.from(prices.entries()).map(([, data]) => data);
     
     res.json(priceData);
   } catch (error) {
