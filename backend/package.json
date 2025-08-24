@@ -11,6 +11,7 @@
     "db:seed": "knex seed:run"
   },
   "dependencies": {
+    "@types/node-cron": "^3.0.11",
     "axios": "^1.6.2",
     "bcrypt": "^5.1.1",
     "cors": "^2.8.5",
@@ -21,7 +22,9 @@
     "helmet": "^7.1.0",
     "jsonwebtoken": "^8.5.1",
     "knex": "^3.0.1",
-    "pg": "^8.11.3"
+    "node-cron": "^4.2.1",
+    "pg": "^8.11.3",
+    "yahoo-finance2": "^2.13.3"
   },
   "devDependencies": {
     "@types/bcrypt": "^5.0.2",
