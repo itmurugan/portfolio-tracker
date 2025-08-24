@@ -5,6 +5,7 @@ import Layout from './components/Layout/Layout';
 import LoginForm from './components/Auth/LoginForm';
 import RegisterForm from './components/Auth/RegisterForm';
 import Dashboard from './components/Dashboard/Dashboard';
+import { AnalyticsPage } from './components/Analytics/AnalyticsPage';
 
 const ProtectedRoute: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const { isAuthenticated, isLoading } = useAuth();
@@ -88,9 +89,7 @@ function App() {
               path="/performance" 
               element={
                 <ProtectedRoute>
-                  <div className="p-6">
-                    <h1 className="text-2xl font-bold">Performance - Coming Soon</h1>
-                  </div>
+                  <AnalyticsPage />
                 </ProtectedRoute>
               } 
             />
